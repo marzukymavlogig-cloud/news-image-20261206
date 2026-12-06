@@ -3,11 +3,12 @@
 // Usage: node --experimental-strip-types main.ts [output-path]
 // The poster is bundled next to this file as entry.png and is located via
 // import.meta.url, so the script works from any working directory. The output
-// path defaults to "entry.png" in the current working directory.
+// goes to $MAKEFUN_OUTPUT_DIR/entry.png (default /output/entry.png), or to the
+// path given as the first argument.
 // Output is byte-for-byte deterministic.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const MAX_BYTES = 1024 * 1024; // 1 MiB
@@ -32,7 +33,10 @@ function checkPng(bytes: Buffer): { width: number; height: number } {
 }
 
 const src = fileURLToPath(new URL("./entry.png", import.meta.url));
-const out = resolve(process.argv[2] ?? "entry.png");
+// The grader gives an output directory in MAKEFUN_OUTPUT_DIR (default /output) and reads
+// <dir>/entry.png from it. An explicit path argument still wins, for local testing.
+const outDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const out = process.argv[2] ? resolve(process.argv[2]) : join(outDir, "entry.png");
 
 let bytes: Buffer;
 try {

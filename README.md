@@ -41,7 +41,8 @@ Sources: [TASS via MarketNews](https://medianews.tech/article.php?id=7516c66803c
 You need Node.js 22.6 or later, which can strip TypeScript types itself.
 
 ```sh
-node --experimental-strip-types main.ts            # writes ./entry.png
+node --experimental-strip-types main.ts            # writes $MAKEFUN_OUTPUT_DIR/entry.png (default /output)
+MAKEFUN_OUTPUT_DIR=out node --experimental-strip-types main.ts
 node --experimental-strip-types main.ts out/poster.png
 ```
 
